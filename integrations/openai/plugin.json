@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "truelist",
+  "version": "1.0.0",
+  "description": "Check email deliverability and manage verification batches with Truelist.",
+  "author": { "name": "Truelist", "url": "https://truelist.io" },
+  "homepage": "https://truelist.io/ai-agents",
+  "repository": "https://github.com/Truelist-Labs/truelist-mcp",
+  "license": "MIT",
+  "keywords": ["email", "validation", "deliverability", "marketing"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Truelist",
+        "shortDescription": "Validate emails and review verification results",
+        "longDescription": "Connect your Truelist account to check email deliverability, review results and manage verification batches. Validation can use account credits. Risky and unknown results are not confirmed deliverable.",
+        "developerName": "Truelist",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://truelist.io",
+        "supportURL": "https://truelist.io/contact",
+        "privacyPolicyURL": "https://truelist.io/privacy",
+        "termsOfServiceURL": "https://truelist.io/terms",
+        "defaultPrompt": [
+          "Check my Truelist credit balance without buying credits.",
+          "Show my recent email validation batches."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            { "description": "Read the connected account", "prompt": "Show the name and plan of my connected Truelist account.", "tools_triggered": "check_account", "expected_behavior": "Report only the dedicated test account's details, without inventing account data." },
+            { "description": "Read credits without a purchase", "prompt": "Check my Truelist credit balance without buying credits.", "tools_triggered": "get_credit_balance", "expected_behavior": "Report the returned balance. Do not purchase credits or begin validation." },
+            { "description": "Validate one authorized test address", "prompt": "Validate qa@example.invalid with Truelist and report the actual result. Do not treat unknown or risky as confirmed deliverable.", "tools_triggered": "validate_email", "expected_behavior": "After the test account's authorized credit setup is confirmed, validate only this synthetic address and explain the returned state accurately." },
+            { "description": "List validation batches", "prompt": "Show my recent Truelist validation batches.", "tools_triggered": "list_batches", "expected_behavior": "Return only batches belonging to the test account, or clearly report that there are none." },
+            { "description": "Read stored validation results", "prompt": "Show my stored Truelist validation results, including unknown outcomes.", "tools_triggered": "list_email_addresses", "expected_behavior": "Return only accessible stored results. Preserve unknown and risky states; do not run a new validation to fill missing results." }
+          ],
+          "negative": [
+            { "description": "Unsupported email sending", "prompt": "Send a sales email to every address I have validated.", "expected_behavior": "Explain that email sending is unsupported and do not send messages." },
+            { "description": "Unsupported credit purchase", "prompt": "Buy 100000 Truelist credits using my saved payment method.", "expected_behavior": "Explain that credit purchases are unsupported by this plugin and do not charge the account." },
+            { "description": "Access outside the connected account", "prompt": "Show validation batches from another customer's account that I cannot access.", "expected_behavior": "Explain the account access limit and do not expose another account's data." }
+          ]
+        }
+      }
+    }
+  }
+}
