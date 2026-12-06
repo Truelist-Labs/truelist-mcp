@@ -1,0 +1,2 @@
+checked_date,status,rank,quality_score,p95_latency_ms,price_range,eligible_calls,source_url,notes
+2026-12-06,not_listed,,,,,,https://alexandria.firecrawl.dev/benchmarks/contact-finding,Truelist absent from the 33 listed providers; provider intake not submitted
