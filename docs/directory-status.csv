@@ -1,0 +1,13 @@
+checked_at,target,status,listing_url,notes
+2026-12-06,Claude,prepared,,Runtime QA and owner publication approval pending
+2026-12-06,OpenAI,prepared,,Local package only; live scan and reviewer assets pending
+2026-12-06,MCPServers.org,prepared,,Free submission not sent
+2026-12-06,Gemini CLI gallery,researched,,Separate CLI gallery; extension not released
+2026-12-06,Glama,existing,https://glama.ai/mcp/servers/Truelist-Labs/truelist-mcp,Do not count as new
+2026-12-06,Official MCP Registry,existing,https://registry.modelcontextprotocol.io,Handled by issue 3; do not count as new
+2026-12-06,Smithery,self_service_retired,,Old self-service workflow unavailable
+2026-12-06,PulseMCP,paused,,Directory notice pauses new submissions
+2026-12-06,MCP.so,paid_not_approved,,39 USD route shown
+2026-12-06,MCP Market,paid_not_approved,,29 USD route shown
+2026-12-06,Google Connected Apps,unverified,,No open submission route verified
+2026-12-06,xAI plugin marketplace,unverified,,No open submission route verified
