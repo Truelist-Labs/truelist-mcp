@@ -3,6 +3,8 @@
 [![Free tier](https://img.shields.io/badge/free_plan-100_validations-4A7C59?style=flat-square)](https://truelist.io/pricing)
 MCP (Model Context Protocol) server for [Truelist](https://truelist.io) email finding and validation. Lets AI assistants like Claude, Cursor, and VS Code Copilot find work email addresses and validate them for deliverability.
 
+[![Truelist-Labs/truelist-mcp MCP server](https://glama.ai/mcp/servers/Truelist-Labs/truelist-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Truelist-Labs/truelist-mcp)
+
 ## What is this?
 
 This package exposes Truelist's email finding and validation API as MCP tools. Once configured, your AI assistant can:
