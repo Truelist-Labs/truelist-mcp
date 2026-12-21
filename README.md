@@ -21,6 +21,81 @@ Finding requires a paid v7 plan. A verified or no-match result costs 25 enhanced
 > [Get your API key →](https://app.truelist.io/signup?utm_source=github&utm_medium=readme&utm_campaign=free-plan&utm_content=truelist-mcp)
 > Works with the free plan.
 
+## Try free without an API key
+
+If you do not have a Truelist account yet, start with the keyless free tools. They need no signup and no `TRUELIST_API_KEY`. Use them for one address or one domain at a time, then install the local `truelist-mcp` server below when you need a key.
+
+### Hosted keyless MCP server
+
+Connect any MCP client to:
+
+```
+https://api.truelist.io/mcp/free
+```
+
+Tools available with no key:
+
+- `check_email` — verdict for one email address
+- `inspect_email` — format check, typo suggestion, and disposable, role, and free-provider flags
+- `lookup_domain` — mail records for one domain
+- `get_free_limits` — remaining free calls for this IP, and when they reset
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http truelist-free https://api.truelist.io/mcp/free
+```
+
+**Generic MCP client** (`mcpServers`):
+
+```json
+{
+  "mcpServers": {
+    "truelist-free": {
+      "url": "https://api.truelist.io/mcp/free"
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`) uses `servers` with `"type": "http"`:
+
+```json
+{
+  "servers": {
+    "truelist-free": {
+      "type": "http",
+      "url": "https://api.truelist.io/mcp/free"
+    }
+  }
+}
+```
+
+### Keyless REST endpoints
+
+Documented at [https://truelist.io/free-email-api](https://truelist.io/free-email-api). No `Authorization` header.
+
+- `GET https://api.truelist.io/api/v1/free/email/check?email=...`
+- `GET https://api.truelist.io/api/v1/free/email/inspect?email=...`
+- `GET https://api.truelist.io/api/v1/free/domain/records?domain=...`
+- `GET https://api.truelist.io/api/v1/free/limits`
+
+### Free limits
+
+REST and MCP share limits per IP.
+
+- **Email checks:** 25/day per IP (up to 10 every 10 minutes, resets 00:00 UTC). Invalid formats and repeat checks don't count.
+- **Inspections & domain lookups:** shared allowance of 50/hr and 500/day per IP.
+
+### When to use the local `truelist-mcp` server
+
+Install this package and set `TRUELIST_API_KEY` when you need:
+
+- Batch validation (`validate_emails`)
+- Email finding (`find_email`, `start_bulk_find`)
+- Account info (`check_account`)
+- Higher volume — a free account includes 100 validations, no card required: [https://app.truelist.io/signup?ref=free-api](https://app.truelist.io/signup?ref=free-api)
+
 ## Installation
 
 ```bash
